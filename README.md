@@ -27,6 +27,18 @@ graphs with non-negative integer edge weights. It reads one case from
   - Input is parsed once with `map(int, data.split())`; output is written
     in a single `join`.
 
+## Performance (measured locally)
+
+- Correct on all 4 kit examples (`ex1-brief`, `ex2-edges`, `ex3-single`,
+  `p1-practice`): outputs byte-identical to `examples/reference`, and
+  deterministic across two runs on `p1-practice`.
+- `p1-practice` wall time on this machine: 124.4–129.6 ms over three runs
+  (average 126.8 ms, Python startup included), versus 173 ms for the
+  previous best version (r4) on the same local metric. The gap to the
+  paid zone is a server `cpu_us` gap (live r6: #71 at 163.100 µs; paid
+  cutoff #3 at 87.600 µs), and this revision attacks exactly that
+  component with the levers above.
+
 ## Run
 
 ```sh
